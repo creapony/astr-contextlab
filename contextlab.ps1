@@ -1,7 +1,7 @@
-# VERSION: 3.2
+# VERSION: 3.3
 <#
 .SYNOPSIS
-    ASTR ContextLab v3.2 - Ahmet Seval imzali Windows 10/11 Sag Tik & Shell Yoneticisi.
+    ASTR ContextLab v3.3 - Ahmet Seval imzali Windows 10/11 Sag Tik & Shell Yoneticisi.
 .DESCRIPTION
     Tek dosya, sifir dis bagimlilik, %100 Ucretsiz, TR/EN, Windows PowerShell 5.1+ & 7 uyumlu WPF arayuzu.
     - .NET Registry Hizli Motor (<1 sn), DelegateExecute/SettingsURI/PATH/GUID cozumleyici, bos MSIX DLL filtresi
@@ -10,7 +10,7 @@
     - 2 seviyeli ShellNew (ProgID dahil) & temiz SendTo yoneticisi, "ASTR Araclari" basamakli alt menu
     - Tum sekmelerden erisilen kalici "Masaustunu Yenile" butonu & tam kapsamli Atomik JSON Undo Stack
 .NOTES
-    Author : Ahmet Seval (ASTR ContextLab v3.2)
+    Author : Ahmet Seval (ASTR ContextLab v3.3)
     Repo   : https://github.com/creapony/astr-contextlab
     Format : Saf 7-bit ASCII / UTF-8 (BOM'suz) & irm | iex (Tek Komut) Uyumlu
 #>
@@ -26,7 +26,7 @@ $script:CurrentStage   = "[0/9] Baslatiliyor"
 $script:DiagUtf8NoBom  = New-Object System.Text.UTF8Encoding($false)
 
 if (-not (Test-Path $script:DiagDataDir)) { New-Item -Path $script:DiagDataDir -ItemType Directory -Force | Out-Null }
-[System.IO.File]::WriteAllText($script:TraceLogFile, "=== ASTR ContextLab v3.2 Startup Trace ($(Get-Date -Format 'yyyy-MM-dd HH:mm:ss')) ===`r`nPS: $($PSVersionTable.PSVersion) | OS: $([Environment]::OSVersion.VersionString) | STA: $([System.Threading.Thread]::CurrentThread.GetApartmentState()) | Path: $PSCommandPath`r`n", $script:DiagUtf8NoBom)
+[System.IO.File]::WriteAllText($script:TraceLogFile, "=== ASTR ContextLab v3.3 Startup Trace ($(Get-Date -Format 'yyyy-MM-dd HH:mm:ss')) ===`r`nPS: $($PSVersionTable.PSVersion) | OS: $([Environment]::OSVersion.VersionString) | STA: $([System.Threading.Thread]::CurrentThread.GetApartmentState()) | Path: $PSCommandPath`r`n", $script:DiagUtf8NoBom)
 
 function Set-Trace([string]$Msg) {
     $script:CurrentStage = $Msg
@@ -37,7 +37,7 @@ function Set-Trace([string]$Msg) {
 function Write-CrashReport($ErrObj, [string]$Stage) {
     $sb = New-Object System.Text.StringBuilder
     [void]$sb.AppendLine("============================================================")
-    [void]$sb.AppendLine("ASTR ContextLab v3.2 CRASH REPORT")
+    [void]$sb.AppendLine("ASTR ContextLab v3.3 CRASH REPORT")
     [void]$sb.AppendLine("Zaman      : $(Get-Date -Format 'yyyy-MM-dd HH:mm:ss')")
     [void]$sb.AppendLine("Asama      : $Stage")
     [void]$sb.AppendLine("PowerShell : $($PSVersionTable.PSVersion) ($($PSVersionTable.PSEdition))")
@@ -82,7 +82,7 @@ function Write-CrashReport($ErrObj, [string]$Stage) {
 
     try {
         Add-Type -AssemblyName System.Windows.Forms -ErrorAction SilentlyContinue
-        $shortMsg = "ASTR ContextLab v3.2 acilirken hata olustu!`n`nAsama: $Stage`n`nDetayli rapor Masaustune kaydedildi:`n$script:DeskCrashFile`n`nIlk Hata: $(if($ErrObj -is [System.Management.Automation.ErrorRecord]){$ErrObj.Exception.Message}else{$ErrObj})"
+        $shortMsg = "ASTR ContextLab v3.3 acilirken hata olustu!`n`nAsama: $Stage`n`nDetayli rapor Masaustune kaydedildi:`n$script:DeskCrashFile`n`nIlk Hata: $(if($ErrObj -is [System.Management.Automation.ErrorRecord]){$ErrObj.Exception.Message}else{$ErrObj})"
         [System.Windows.Forms.MessageBox]::Show($shortMsg, "ASTR ContextLab - Crash Teshis", "OK", "Error") | Out-Null
     } catch {}
 }
@@ -170,7 +170,7 @@ function Unesc([string]$s) { [System.Text.RegularExpressions.Regex]::Unescape($s
 Set-Trace "[4/9] Dil sozlugu (TR/EN) hazirlaniyor..."
 $script:Dict = @{
     TR = @{
-        WinTitle       = Unesc("ASTR ContextLab v3.2 - Sa\u011f T\u0131k & Men\u00fc Y\u00f6neticisi - Ahmet Seval")
+        WinTitle       = Unesc("ASTR ContextLab v3.3 - Sa\u011f T\u0131k & Men\u00fc Y\u00f6neticisi - Ahmet Seval")
         Subtitle       = Unesc("Sa\u011f T\u0131k Men\u00fcs\u00fcn\u00fc H\u0131zland\u0131r, Sadele\u015ftir ve \u00d6zelle\u015ftir")
         Free           = Unesc("100% \u00dccretsiz")
         AdminOn        = Unesc("Y\u00f6netici: A\u00c7IK")
@@ -192,7 +192,7 @@ $script:Dict = @{
         KpiThird       = Unesc("3. PART\u0130 PROGRAM")
         KpiBroken      = Unesc("KIRIK (DOSYA YOK)")
         KpiDisabled    = Unesc("KAPALI (PAS\u0130F)")
-        SearchPh       = Unesc("Men\u00fc ad\u0131 veya program ara... (Ctrl+F)")
+        SearchPh       = Unesc("Men\u00fc veya program ara... (Ctrl+F)")
         ExtPh          = ".zip"
         ShownFmt       = Unesc("G\u00f6sterilen: {0} / {1}")
         FltAll         = Unesc("T\u00fcm\u00fc")
@@ -230,6 +230,7 @@ $script:Dict = @{
         BtnOpenLoc     = Unesc("Konumu A\u00e7")
         BtnDeepSig     = Unesc("Derin \u0130mza")
         InfoDefault    = Unesc("Bir sat\u0131ra t\u0131klay\u0131n (veya \u00e7ift t\u0131klay\u0131n): ne i\u015fe yarad\u0131\u011f\u0131n\u0131 ve kapatman\u0131n g\u00fcvenli olup olmad\u0131\u011f\u0131n\u0131 burada g\u00f6receksiniz.")
+        InfoHint       = Unesc("\u0130pucu: Sat\u0131ra sa\u011f t\u0131klayarak Shift ile gizleme, Derin \u0130mza ve Regedit se\u00e7eneklerine ula\u015fabilirsiniz.")
         Win11Title     = Unesc("Windows 11 Sa\u011f T\u0131k Men\u00fc Stili")
         Win11Desc      = Unesc("Windows 11'deki `"Di\u011fer se\u00e7enekleri g\u00f6ster`" ad\u0131m\u0131n\u0131 kald\u0131r\u0131p eski tam sa\u011f t\u0131k men\u00fcs\u00fcne tek t\u0131kla ge\u00e7ebilirsiniz.")
         ChkClassic     = Unesc("Windows 10 Klasik Tam Sa\u011f T\u0131k Men\u00fcs\u00fcn\u00fc Kullan (Alttaki `"Masa\u00fcst\u00fcn\u00fc Yenile`" ile uygulan\u0131r)")
@@ -287,7 +288,7 @@ $script:Dict = @{
         CritConfirm    = Unesc("UYARI: `"{0}`" temel bir Windows sistem \u00f6\u011fesidir.`nKapat\u0131rsan\u0131z baz\u0131 sa\u011f t\u0131k i\u015flevleri \u00e7al\u0131\u015fmayabilir (istedi\u011finiz zaman Geri Al ile a\u00e7abilirsiniz).`n`nYine de kapatmak istiyor musunuz?")
     }
     EN = @{
-        WinTitle       = "ASTR ContextLab v3.2 - Right-Click & Shell Manager - Ahmet Seval"
+        WinTitle       = "ASTR ContextLab v3.3 - Right-Click & Shell Manager - Ahmet Seval"
         Subtitle       = "Speed Up, Declutter & Customize Your Right-Click Menu"
         Free           = "100% Free"
         AdminOn        = "Admin: ON"
@@ -309,7 +310,7 @@ $script:Dict = @{
         KpiThird       = "3RD PARTY APPS"
         KpiBroken      = "BROKEN (MISSING)"
         KpiDisabled    = "DISABLED"
-        SearchPh       = "Search menu name or app... (Ctrl+F)"
+        SearchPh       = "Search menu or app... (Ctrl+F)"
         ExtPh          = ".zip"
         ShownFmt       = "Showing: {0} / {1}"
         FltAll         = "All"
@@ -347,6 +348,7 @@ $script:Dict = @{
         BtnOpenLoc     = "Open Location"
         BtnDeepSig     = "Deep Verify"
         InfoDefault    = "Click (or double-click) any row to see what it does and whether it is safe to disable."
+        InfoHint       = "Tip: Right-click any row for Shift-Only, Deep Verify, and Regedit options."
         Win11Title     = "Windows 11 Context Menu Style"
         Win11Desc      = "Remove the extra 'Show more options' click and restore the classic full Windows 10 right-click menu."
         ChkClassic     = "Use Classic Full Right-Click Menu (Click 'Refresh Desktop' below to apply)"
@@ -411,7 +413,7 @@ $script:Dict = @{
 [xml]$xaml = @"
 <Window xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
         xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
-        Title="ASTR ContextLab v3.2"
+        Title="ASTR ContextLab v3.3"
         Height="860" Width="1280" MinHeight="700" MinWidth="1040"
         WindowStartupLocation="CenterScreen"
         Background="#111318" FontFamily="Segoe UI" Foreground="#F8FAFC">
@@ -446,12 +448,14 @@ $script:Dict = @{
             <Setter Property="Padding" Value="10,5"/>
             <Setter Property="BorderBrush" Value="#3F4654"/>
             <Setter Property="BorderThickness" Value="1"/>
+            <Setter Property="HorizontalContentAlignment" Value="Center"/>
+            <Setter Property="VerticalContentAlignment" Value="Center"/>
             <Setter Property="Cursor" Value="Hand"/>
             <Setter Property="Template">
                 <Setter.Value>
                     <ControlTemplate TargetType="Button">
                         <Border Background="{TemplateBinding Background}" BorderBrush="{TemplateBinding BorderBrush}" BorderThickness="{TemplateBinding BorderThickness}" CornerRadius="5" Padding="{TemplateBinding Padding}">
-                            <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                            <ContentPresenter HorizontalAlignment="{TemplateBinding HorizontalContentAlignment}" VerticalAlignment="{TemplateBinding VerticalContentAlignment}"/>
                         </Border>
                         <ControlTemplate.Triggers>
                             <Trigger Property="IsMouseOver" Value="True">
@@ -562,7 +566,7 @@ $script:Dict = @{
                                 <TextBlock Text="S" FontSize="24" FontWeight="ExtraBold" Foreground="#FFFFFF"/>
                                 <TextBlock Text="TR" FontSize="15" FontWeight="Bold" Foreground="#F1F5F9" VerticalAlignment="Bottom" Margin="2,0,0,3"/>
                             </StackPanel>
-                            <TextBlock Text="ContextLab v3.2 | Ahmet Seval" FontSize="9.5" Foreground="#94A3B8" Margin="0,-3,0,0"/>
+                            <TextBlock Text="ContextLab v3.3 | Ahmet Seval" FontSize="9.5" Foreground="#94A3B8" Margin="0,-3,0,0"/>
                         </StackPanel>
                     </StackPanel>
                     <TextBlock Name="TxtAppSubtitle" Text="Sag Tik Yoneticisi" FontSize="10.2" Foreground="#94A3B8" TextWrapping="Wrap"/>
@@ -570,7 +574,7 @@ $script:Dict = @{
                         <Border Background="#0C4A6E" BorderBrush="#38BDF8" BorderThickness="1" CornerRadius="10" Padding="8,2">
                             <TextBlock Name="FreeBadgeText" Text="100% Ucretsiz" FontSize="10" FontWeight="SemiBold" Foreground="#BAE6FD"/>
                         </Border>
-                        <Button Name="BtnVersionNotes" Content="v3.2" Style="{StaticResource WinBtn}" Padding="7,1" FontSize="10" Margin="6,0,0,0"/>
+                        <Button Name="BtnVersionNotes" Content="v3.3" Style="{StaticResource WinBtn}" Padding="7,1" FontSize="10" Margin="6,0,0,0"/>
                     </StackPanel>
                 </StackPanel>
 
@@ -705,9 +709,9 @@ $script:Dict = @{
                                         <Button Name="BtnFltDis"    Content="Kapalilar" Style="{StaticResource WinBtn}" Padding="9,4"/>
                                     </StackPanel>
                                     <StackPanel Orientation="Horizontal">
-                                        <Grid Width="210" Margin="0,0,4,0">
+                                        <Grid Width="248" Margin="0,0,4,0">
                                             <TextBox Name="TxtSearch" Background="#10131A" Foreground="#FFFFFF" BorderBrush="#3F4654" BorderThickness="1" Padding="7,4,24,4" FontSize="11.5" VerticalContentAlignment="Center"/>
-                                            <TextBlock Name="TxtSearchPh" Text="Ara... (Ctrl+F)" Foreground="#64748B" FontSize="11" Margin="9,0,22,0" VerticalAlignment="Center" IsHitTestVisible="False"/>
+                                            <TextBlock Name="TxtSearchPh" Text="Ara... (Ctrl+F)" Foreground="#64748B" FontSize="11" Margin="9,0,22,0" VerticalAlignment="Center" TextTrimming="CharacterEllipsis" IsHitTestVisible="False"/>
                                             <Button Name="BtnClearSearch" Content="X" Width="20" Height="20" HorizontalAlignment="Right" VerticalAlignment="Center" Margin="0,0,3,0" Background="Transparent" Foreground="#94A3B8" BorderThickness="0" FontSize="10.5" Cursor="Hand" Visibility="Collapsed"/>
                                         </Grid>
                                         <ComboBox Name="CmbContext" Width="136" SelectedIndex="0" Margin="2,0,6,0"/>
@@ -1011,7 +1015,7 @@ $script:Dict = @{
         <Grid Name="BusyOverlay" Visibility="Collapsed" Background="#B8080A0F" Panel.ZIndex="999" Grid.ColumnSpan="2">
             <Border Background="#121620" BorderBrush="#C8102E" BorderThickness="1.5" CornerRadius="12" Padding="24,18" Width="450" VerticalAlignment="Center" HorizontalAlignment="Center">
                 <StackPanel>
-                    <TextBlock Name="TxtBusyTitle" Text="ASTR ContextLab v3.2" FontSize="15" FontWeight="Bold" Foreground="#FFFFFF" Margin="0,0,0,4"/>
+                    <TextBlock Name="TxtBusyTitle" Text="ASTR ContextLab v3.3" FontSize="15" FontWeight="Bold" Foreground="#FFFFFF" Margin="0,0,0,4"/>
                     <TextBlock Name="TxtBusyDetail" Text="..." FontSize="11.5" Foreground="#94A3B8" TextWrapping="Wrap" Margin="0,0,0,12"/>
                     <ProgressBar Height="10" IsIndeterminate="True" Background="#222733" Foreground="#C8102E" BorderThickness="0"/>
                     <Button Name="BtnBusyCancel" Content="Iptal Et" Style="{StaticResource DangerBtn}" HorizontalAlignment="Right" Margin="0,12,0,0" Padding="12,4"/>
@@ -1226,7 +1230,7 @@ function Invoke-UndoEntry($Entry) {
         }
         $script:UndoItems.Remove($Entry) | Out-Null
         Save-UndoLog
-        Write-Log "Geri alindi: $($Entry.DisplayName) ($($Entry.FriendlyAction))" "OK"
+        Write-Log ((Unesc("Geri al\u0131nd\u0131:")) + " $($Entry.DisplayName) ($($Entry.FriendlyAction))") "OK"
         return $true
     } catch {
         Write-Log "Geri alma hatasi: $($_.Exception.Message)" "ERR"
@@ -1235,7 +1239,7 @@ function Invoke-UndoEntry($Entry) {
 }
 
 function Restart-ExplorerSafe {
-    Write-Log "Masaustu arayuzu yenileniyor (acik klasorler korunur)..." "INFO"
+    Write-Log (Unesc("Masa\u00fcst\u00fc aray\u00fcz\u00fc yenileniyor (a\u00e7\u0131k klas\u00f6rler korunur)...")) "INFO"
     $openPaths = @()
     try {
         $shell = New-Object -ComObject Shell.Application
@@ -1256,7 +1260,7 @@ function Restart-ExplorerSafe {
         if (Test-Path $dir) { Start-Process explorer.exe -ArgumentList "`"$dir`"" }
     }
     Set-ExplorerPending $false
-    Write-Log "Masaustu yenilendi ($($openPaths.Count) acik klasor geri yuklendi)." "OK"
+    Write-Log ((Unesc("Masa\u00fcst\u00fc yenilendi")) + " ($($openPaths.Count) " + (Unesc("a\u00e7\u0131k klas\u00f6r geri y\u00fcklendi)."))) "OK"
 }
 
 function Get-RowTone($Item) {
@@ -1397,7 +1401,10 @@ function Invoke-AsyncRegistryScan([string]$ExtraExt = "") {
                 "Display"              = @{ Name = U("G\u00f6r\u00fcnt\u00fc Ayarlar\u0131"); Desc = U("Ekran \u00e7\u00f6z\u00fcn\u00fcrl\u00fc\u011f\u00fc ve yenileme h\u0131z\u0131 ayarlar\u0131n\u0131 a\u00e7ar."); Crit = $true }
                 "Personalize"          = @{ Name = U("Ki\u015fiselle\u015ftir");              Desc = U("Windows tema, renk ve duvar ka\u011f\u0131d\u0131 ayarlar\u0131n\u0131 a\u00e7ar."); Crit = $true }
                 "PowerRenameExt"       = @{ Name = "PowerToys PowerRename (Klasik)";          Desc = U("Klasik men\u00fcde toplu dosya yeniden adland\u0131rma. Modern men\u00fc i\u00e7in MSIX s\u00fcr\u00fcm\u00fc ayr\u0131d\u0131r."); Crit = $false }
-                "FileLocksmithExt"     = @{ Name = "PowerToys File Locksmith (Klasik)";       Desc = U("Klasik men\u00fcde dosyay\u0131 hangi program\u0131n kilitledi\u011fini g\u00f6sterir."); Crit = $false }
+                "FileLocksmithExt"             = @{ Name = "PowerToys File Locksmith (Klasik)";       Desc = U("Klasik men\u00fcde dosyay\u0131 hangi program\u0131n kilitledi\u011fini g\u00f6sterir."); Crit = $false }
+                "removeproperties"             = @{ Name = U("\u00d6zellikleri ve Ki\u015fisel Bilgileri Kald\u0131r"); Desc = U("Dosya meta verilerini (EXIF, yazar, konum vb.) temizleme penceresini a\u00e7ar (Windows yerle\u015fik)."); Crit = $false }
+                "UpdateEncryptionSettings"     = @{ Name = U("Dosya Sahipli\u011fi (\u015eifreleme)"); Desc = U("Windows kurumsal dosya \u015fifreleme ve sahiplik (WIP/EFS) alt men\u00fcs\u00fc."); Crit = $false }
+                "UpdateEncryptionSettingsWork" = @{ Name = U("Dosya Sahipli\u011fi (\u0130\u015f / WIP)"); Desc = U("Windows kurumsal veri koruma (WIP) dosya sahipli\u011fi alt men\u00fcs\u00fc."); Crit = $false }
             }
         } else {
             @{
@@ -1413,7 +1420,10 @@ function Invoke-AsyncRegistryScan([string]$ExtraExt = "") {
                 "Display"              = @{ Name = "Display Settings";          Desc = "Opens display resolution and refresh rate settings."; Crit = $true }
                 "Personalize"          = @{ Name = "Personalize";               Desc = "Opens Windows theme, color and wallpaper settings."; Crit = $true }
                 "PowerRenameExt"       = @{ Name = "PowerToys PowerRename (Classic)"; Desc = "Bulk rename for Classic menu (Modern menu uses separate MSIX entry)."; Crit = $false }
-                "FileLocksmithExt"     = @{ Name = "PowerToys File Locksmith (Classic)"; Desc = "Shows which process locks a file in Classic menu."; Crit = $false }
+                "FileLocksmithExt"             = @{ Name = "PowerToys File Locksmith (Classic)"; Desc = "Shows which process locks a file in Classic menu."; Crit = $false }
+                "removeproperties"             = @{ Name = "Remove Properties"; Desc = "Opens dialog to strip file metadata (EXIF, author, location) (Built-in Windows)."; Crit = $false }
+                "UpdateEncryptionSettings"     = @{ Name = "File Ownership (Encryption)"; Desc = "Windows enterprise file encryption and ownership (WIP/EFS) submenu."; Crit = $false }
+                "UpdateEncryptionSettingsWork" = @{ Name = "File Ownership (Work / WIP)"; Desc = "Windows Information Protection (WIP) file ownership submenu."; Crit = $false }
             }
         }
         $critVerbs = @("open","explore","runas","find","opennewprocess","display","personalize","new")
@@ -1430,7 +1440,7 @@ function Invoke-AsyncRegistryScan([string]$ExtraExt = "") {
                 $tx = if ($km.Crit) { $Lbl.SafeCrit } else { $Lbl.SafeWarn }
                 return @{ Level = $lv; Text = $tx; Desc = $km.Desc }
             }
-            if ($isMs -and ($critVerbs -contains $RawKey.ToLower())) {
+            if ($isMs -and ($critVerbs -contains $RawKey.ToLowerInvariant())) {
                 $cd = if ($isTR) { U("Temel Windows sistem komutu. Kapat\u0131lmas\u0131 \u00f6nerilmez.") } else { "Core Windows system command. Not recommended to disable." }
                 return @{ Level = "Critical"; Text = $Lbl.SafeCrit; Desc = $cd }
             }
@@ -1462,7 +1472,7 @@ function Invoke-AsyncRegistryScan([string]$ExtraExt = "") {
                 $bk = $root.OpenSubKey("Software\Microsoft\Windows\CurrentVersion\Shell Extensions\Blocked")
                 if ($bk) {
                     foreach ($vn in $bk.GetValueNames()) {
-                        if ($vn -match '^\{[0-9A-Fa-f-]+\}$') { $blockedSet[$vn.ToUpper()] = $true }
+                        if ($vn -match '^\{[0-9A-Fa-f-]+\}$') { $blockedSet[$vn.ToUpperInvariant()] = $true }
                     }
                 }
             } catch {} finally { if ($bk) { $bk.Dispose() } }
@@ -1503,7 +1513,7 @@ function Invoke-AsyncRegistryScan([string]$ExtraExt = "") {
                     $sKey = $h.Root.OpenSubKey("SOFTWARE\Classes\$($ctx.Sub)\shell")
                     if ($sKey) {
                         foreach ($sn in $sKey.GetSubKeyNames()) {
-                            $sub = $null; $cmdK = $null
+                            $sub = $null; $cmdK = $null; $dropK = $null
                             try {
                                 $sub = $sKey.OpenSubKey($sn)
                                 if (-not $sub) { continue }
@@ -1513,11 +1523,17 @@ function Invoke-AsyncRegistryScan([string]$ExtraExt = "") {
                                 $disp = try { ([AstrCtxNative]::ResolveIndirectString([string]$rawName)) -replace '&','' } catch { ([string]$rawName) -replace '&','' }
                                 if ($knownMap.ContainsKey($sn) -and ($disp -eq $sn -or $disp.StartsWith("."))) { $disp = $knownMap[$sn].Name }
 
-                                $cmdK = $sub.OpenSubKey("command")
-                                $cVal = if ($cmdK) { [string]$cmdK.GetValue("") } else { "" }
-                                $delEx = if ($cmdK) { [string]$cmdK.GetValue("DelegateExecute") } else { "" }
-                                $setUri = [string]$sub.GetValue("SettingsURI")
-                                $expCmd = [string]$sub.GetValue("ExplorerCommandHandler")
+                                $cmdK      = $sub.OpenSubKey("command")
+                                $cVal      = if ($cmdK) { [string]$cmdK.GetValue("") } else { "" }
+                                $delEx     = if ($cmdK) { [string]$cmdK.GetValue("DelegateExecute") } else { "" }
+                                $setUri    = [string]$sub.GetValue("SettingsURI")
+                                $expCmd    = [string]$sub.GetValue("ExplorerCommandHandler")
+                                $cmdState  = [string]$sub.GetValue("CommandStateHandler")
+                                $subCmdRaw = $sub.GetValue("SubCommands")
+                                $hasSubCmd = ($null -ne $subCmdRaw)
+                                $subCmdVal = if ($hasSubCmd) { [string]$subCmdRaw } else { "" }
+                                $dropK     = $sub.OpenSubKey("DropTarget")
+                                $dropClsid = if ($dropK) { [string]$dropK.GetValue("CLSID") } else { "" }
 
                                 $isSysNative = $false
                                 if (-not $cVal) {
@@ -1526,17 +1542,33 @@ function Invoke-AsyncRegistryScan([string]$ExtraExt = "") {
                                     } elseif ($delEx -match '^\{') {
                                         $dm = Resolve-ClsidMeta $delEx
                                         $cVal = if ($dm.Dll) { $dm.Dll } else { "DelegateExecute: $delEx" }
-                                        if ($cVal -like "*\Windows\*" -or $sn -like "*Spotlight*" -or $sn -eq "EditStickers" -or $h.Name -eq "HKLM") { $isSysNative = $true }
+                                        if ($cVal -like "*\Windows\*" -or $sn -like "*Spotlight*" -or $sn -eq "EditStickers" -or ((-not $dm.Dll) -and $h.Name -eq "HKLM")) { $isSysNative = $true }
                                     } elseif ($expCmd -match '^\{') {
                                         $em = Resolve-ClsidMeta $expCmd
                                         $cVal = if ($em.Dll) { $em.Dll } else { "Handler: $expCmd" }
-                                        if ($cVal -like "*\Windows\*") { $isSysNative = $true }
+                                        if ($cVal -like "*\Windows\*" -or ((-not $em.Dll) -and $h.Name -eq "HKLM")) { $isSysNative = $true }
+                                    } elseif ($cmdState -match '^\{') {
+                                        $cs = Resolve-ClsidMeta $cmdState
+                                        $cVal = if ($cs.Dll) { $cs.Dll } else { "CommandStateHandler: $cmdState" }
+                                        if ($cVal -like "*\Windows\*" -or ((-not $cs.Dll) -and $h.Name -eq "HKLM")) { $isSysNative = $true }
+                                    } elseif ($dropClsid -match '^\{') {
+                                        $dt = Resolve-ClsidMeta $dropClsid
+                                        $cVal = if ($dt.Dll) { $dt.Dll } else { "DropTarget: $dropClsid" }
+                                        if ($cVal -like "*\Windows\*" -or ((-not $dt.Dll) -and $h.Name -eq "HKLM")) { $isSysNative = $true }
+                                    } elseif ([string]$rawName -match '^@([^,]+?\.(dll|exe)),') {
+                                        $cVal = $Matches[1]
+                                    } elseif ($hasSubCmd) {
+                                        $cVal = if ($subCmdVal) { "SubCommands: $subCmdVal" } else { "Windows SubMenu" }
+                                        if ($h.Name -eq "HKLM" -and ($subCmdVal -match 'Windows\.' -or [string]$rawName -like '@*' -or $sn -match 'UpdateEncryption|removeproperties|Windows\.')) { $isSysNative = $true }
                                     } elseif ($sn -like ".Spotlight*" -or $sn -eq "EditStickers") {
                                         $cVal = "Windows Shell URI"; $isSysNative = $true
                                     }
                                 }
 
                                 $meta = Get-FileMeta $cVal
+                                if ($h.Name -eq "HKLM" -and (-not $meta.IsMs) -and ($hasSubCmd -or $cmdState -match '^\{' -or $sn -match '^(removeproperties|UpdateEncryptionSettings)')) {
+                                    $isSysNative = $true
+                                }
                                 if ($isSysNative -and (-not $meta.IsMs)) {
                                     $meta.Publisher = if ($isTR) { "Microsoft (Sistem)" } else { "Microsoft (System)" }
                                     $meta.IsMs = $true
@@ -1566,8 +1598,9 @@ function Invoke-AsyncRegistryScan([string]$ExtraExt = "") {
                                     RowTone      = $tone
                                 })
                             } catch {} finally {
-                                if ($cmdK) { $cmdK.Dispose() }
-                                if ($sub)  { $sub.Dispose() }
+                                if ($dropK) { $dropK.Dispose() }
+                                if ($cmdK)  { $cmdK.Dispose() }
+                                if ($sub)   { $sub.Dispose() }
                             }
                         }
                     }
@@ -1599,7 +1632,7 @@ function Invoke-AsyncRegistryScan([string]$ExtraExt = "") {
                                     elseif ($meta.FileDesc) { $disp = $meta.FileDesc }
                                 }
 
-                                $isEn = (-not $blockedSet.ContainsKey($clsid.ToUpper()))
+                                $isEn = (-not $blockedSet.ContainsKey($clsid.ToUpperInvariant()))
                                 $g    = Build-Guidance $xn $disp "shellex" $meta $false
                                 $tone = if (-not $isEn) { "Disabled" } elseif ($meta.IsBroken) { "Broken" } elseif (-not $meta.IsMs) { "ThirdCom" } else { "Normal" }
 
@@ -1648,7 +1681,7 @@ function Invoke-AsyncRegistryScan([string]$ExtraExt = "") {
                                 $dll = [string]$ck.GetValue("DllPath")
                                 if ([string]::IsNullOrWhiteSpace($dll)) { continue }
                                 $shortPkg = ($pkgName -split '_')[0]
-                                $isEn = (-not $blockedSet.ContainsKey($clsid.ToUpper()))
+                                $isEn = (-not $blockedSet.ContainsKey($clsid.ToUpperInvariant()))
                                 $isMs = ($shortPkg -like "Microsoft.*" -or $shortPkg -like "Windows.*")
                                 $pub  = if ($isMs) { "Microsoft" } else { if ($isTR) { "3. Parti (MSIX)" } else { "3rd Party (MSIX)" } }
                                 $lv   = if ($isMs) { "Caution" } else { "Safe" }
@@ -1712,7 +1745,7 @@ function Invoke-AsyncRegistryScan([string]$ExtraExt = "") {
     Apply-Filters
     Update-KpiCounts $data.ElapsedMs
     Hide-Busy
-    Write-Log "Tarama tamamlandi: $($data.Items.Count) oge ($($data.ElapsedMs) ms)." "OK"
+    Write-Log ((Unesc("Tarama tamamland\u0131:")) + " $($data.Items.Count) " + (Unesc("\u00f6\u011fe")) + " ($($data.ElapsedMs) ms).") "OK"
 }
 
 function Update-KpiCounts([long]$ElapsedMs = -1) {
@@ -1737,13 +1770,13 @@ function Update-KpiCounts([long]$ElapsedMs = -1) {
 function Apply-Filters {
     $view = [System.Windows.Data.CollectionViewSource]::GetDefaultView($script:AllItems)
     if (-not $view) { return }
-    $q = $TxtSearch.Text.Trim().ToLower()
+    $q = $TxtSearch.Text.Trim().ToLowerInvariant()
     $ctxSel = if ($CmbContext.SelectedItem) { [string]$CmbContext.SelectedItem } else { $script:Dict[$script:Lang].CtxAll }
     $allLabel = $script:Dict[$script:Lang].CtxAll
 
     $view.Filter = {
         param($item)
-        if ($q -and ($item.DisplayName.ToLower() -notlike "*$q*" -and $item.TargetPath.ToLower() -notlike "*$q*" -and $item.Signature.ToLower() -notlike "*$q*" -and $item.FriendlyDesc.ToLower() -notlike "*$q*")) { return $false }
+        if ($q -and ($item.DisplayName.ToLowerInvariant() -notlike "*$q*" -and $item.TargetPath.ToLowerInvariant() -notlike "*$q*" -and $item.Signature.ToLowerInvariant() -notlike "*$q*" -and $item.FriendlyDesc.ToLowerInvariant() -notlike "*$q*")) { return $false }
         if ($ctxSel -ne $allLabel -and $item.Context -ne $ctxSel) { return $false }
         switch ($script:QuickFilter) {
             "3rd"    { if ($item.IsMicrosoft -or $item.Signature -in @("Bilinmiyor","Unknown")) { return $false } }
@@ -1774,7 +1807,7 @@ function Set-MenuItemState($Item, [bool]$TargetEnabled, [bool]$Silent = $false) 
 
     if ((-not $TargetEnabled) -and ($Item.SafetyLevel -eq "Critical") -and (-not $Silent)) {
         $warnTxt = ($script:Dict[$script:Lang].CritConfirm -f $Item.DisplayName)
-        $ans = [System.Windows.MessageBox]::Show($warnTxt, "ASTR ContextLab v3", "YesNo", "Warning")
+        $ans = [System.Windows.MessageBox]::Show($warnTxt, "ASTR ContextLab v3.3", "YesNo", "Warning")
         if ($ans -ne "Yes") { return $false }
     }
 
@@ -1785,12 +1818,12 @@ function Set-MenuItemState($Item, [bool]$TargetEnabled, [bool]$Silent = $false) 
                 Set-ItemProperty -Path $regPsPath -Name "LegacyDisable" -Value "" -ErrorAction Stop
                 Add-UndoEntry "DisableShell" $Item.DisplayName $regPsPath "LegacyDisable" $false $null
                 $Item.IsEnabled = $false
-                Write-Log "Kapatildi: $($Item.DisplayName)" "OK"
+                Write-Log ((Unesc("Kapat\u0131ld\u0131:")) + " $($Item.DisplayName)") "OK"
             } else {
                 Remove-ItemProperty -Path $regPsPath -Name "LegacyDisable" -ErrorAction Stop
                 Add-UndoEntry "EnableShell" $Item.DisplayName $regPsPath "LegacyDisable" $true ""
                 $Item.IsEnabled = $true
-                Write-Log "Acildi: $($Item.DisplayName)" "OK"
+                Write-Log ((Unesc("A\u00e7\u0131ld\u0131:")) + " $($Item.DisplayName)") "OK"
             }
         } else {
             if (-not (Test-Path $script:BlockedKey)) { New-Item -Path $script:BlockedKey -Force | Out-Null }
@@ -1803,7 +1836,7 @@ function Set-MenuItemState($Item, [bool]$TargetEnabled, [bool]$Silent = $false) 
                 Remove-ItemProperty -Path $script:BlockedKey -Name $Item.Clsid -ErrorAction Stop
                 Add-UndoEntry "EnableShellEx" $Item.DisplayName $script:BlockedKey $Item.Clsid $true $Item.DisplayName
                 $Item.IsEnabled = $true
-                Write-Log "Eklenti acildi: $($Item.DisplayName)" "OK"
+                Write-Log ((Unesc("Eklenti a\u00e7\u0131ld\u0131:")) + " $($Item.DisplayName)") "OK"
             }
             Set-ExplorerPending $true
         }
@@ -1812,7 +1845,7 @@ function Set-MenuItemState($Item, [bool]$TargetEnabled, [bool]$Silent = $false) 
     } catch {
         Write-Log "$($script:Dict[$script:Lang].AccessErr) [$($Item.DisplayName)]" "WARN"
         if (-not $Silent) {
-            [System.Windows.MessageBox]::Show($script:Dict[$script:Lang].AccessErr, "ASTR ContextLab v3", "OK", "Warning") | Out-Null
+            [System.Windows.MessageBox]::Show($script:Dict[$script:Lang].AccessErr, "ASTR ContextLab v3.3", "OK", "Warning") | Out-Null
         }
         return $false
     }
@@ -1949,14 +1982,14 @@ function Set-ClassicMenu([bool]$Enable, [bool]$RecordUndo = $true) {
     if ($Enable) {
         New-Item -Path $script:ClassicKey -Force | Out-Null
         Set-ItemProperty -Path $script:ClassicKey -Name "(default)" -Value "" -Force
-        Write-Log "Windows 10 Klasik Menu acildi (Alttaki Masaustunu Yenile butonuna basin)." "OK"
+        Write-Log (Unesc("Windows 10 Klasik Men\u00fc a\u00e7\u0131ld\u0131 (Alttaki Masa\u00fcst\u00fcn\u00fc Yenile butonuna bas\u0131n).")) "OK"
     } else {
         $parent = "HKCU:\Software\Classes\CLSID\{86ca1aa0-34aa-4e8b-a509-50c905bae2a2}"
         if (Test-Path $parent) { Remove-Item -Path $parent -Recurse -Force -ErrorAction SilentlyContinue }
-        Write-Log "Windows 11 Modern Menu acildi (Alttaki Masaustunu Yenile butonuna basin)." "OK"
+        Write-Log (Unesc("Windows 11 Modern Men\u00fc a\u00e7\u0131ld\u0131 (Alttaki Masa\u00fcst\u00fcn\u00fc Yenile butonuna bas\u0131n).")) "OK"
     }
     if ($RecordUndo -and ($prev -ne $Enable)) {
-        $lbl = if ($Enable) { "Klasik Menu Acildi" } else { "Modern Menu Acildi" }
+        $lbl = if ($Enable) { Unesc("Klasik Men\u00fc A\u00e7\u0131ld\u0131") } else { Unesc("Modern Men\u00fc A\u00e7\u0131ld\u0131") }
         Add-UndoEntry "SetClassicMenu" $lbl $script:ClassicKey "ClassicMenu" $true $prev
     }
     Set-ExplorerPending $true
@@ -1964,7 +1997,7 @@ function Set-ClassicMenu([bool]$Enable, [bool]$RecordUndo = $true) {
 
 function Sync-Presets([bool]$RecordUndo = $true) {
     if ($RecordUndo -and $script:PresetSnap) {
-        Add-UndoEntry "PresetChange" "ASTR Hazir Kisayollar" "HKCU:\Software\Classes\*\shell\ASTR_*" "Presets" $true $script:PresetSnap
+        Add-UndoEntry "PresetChange" (Unesc("ASTR Haz\u0131r K\u0131sayollar")) "HKCU:\Software\Classes\*\shell\ASTR_*" "Presets" $true $script:PresetSnap
     }
     $cleanPaths = @(
         "HKCU:\Software\Classes\*\shell\ASTR_Menu",
@@ -1983,7 +2016,7 @@ function Sync-Presets([bool]$RecordUndo = $true) {
     $grouped = [bool]$ChkGroupMenu.IsChecked
     $wt = Get-Command wt.exe -ErrorAction SilentlyContinue
     $termCmd = if ($wt) { 'wt.exe -d "%V"' } else { 'powershell.exe -NoExit -Command "Set-Location -LiteralPath ''%V''"' }
-    $takeCmd = 'powershell.exe -NoProfile -ExecutionPolicy Bypass -Command "Add-Type -AssemblyName System.Windows.Forms; $p=''%1''; if($p -match ''^[A-Za-z]:\\$|^C:\\(Windows|Program Files|ProgramData|Users\\Default)'' ){[System.Windows.Forms.MessageBox]::Show(''Sistem klasoru korumali!'',''ASTR ContextLab''); exit}; takeown /f \"$p\" /r /d y; icacls \"$p\" /grant administrators:F /t"'
+    $takeCmd = 'powershell.exe -NoProfile -ExecutionPolicy Bypass -Command "Add-Type -AssemblyName System.Windows.Forms; $p=''%1''; if($p -match ''^[A-Za-z]:\\$|^C:\\(Windows|Program Files|ProgramData|Users\\Default)'' ){[System.Windows.Forms.MessageBox]::Show(''Sistem klasoru korumali!'',''ASTR ContextLab''); exit}; $isDir=(Test-Path -LiteralPath $p -PathType Container); $cmd=if($isDir){''takeown /f \"''+$p+''\" /r /d y & icacls \"''+$p+''\" /grant *S-1-5-32-544:F /t''}else{''takeown /f \"''+$p+''\" & icacls \"''+$p+''\" /grant *S-1-5-32-544:F''}; Start-Process cmd.exe -Verb RunAs -ArgumentList (''/c ''+$cmd+'' & pause'')"'
     $shaCmd  = 'powershell.exe -NoProfile -WindowStyle Hidden -Command "Add-Type -AssemblyName System.Windows.Forms; $h=(Get-FileHash -LiteralPath ''%1'' -Algorithm SHA256).Hash; Set-Clipboard $h; [System.Windows.Forms.MessageBox]::Show(\"SHA256 (Panoya Kopyalandi):`n`n$h\",''ASTR ContextLab'')"'
     $cpCmd   = 'powershell.exe -NoProfile -WindowStyle Hidden -Command "Set-Clipboard -Value ''%1''"'
 
@@ -1991,7 +2024,7 @@ function Sync-Presets([bool]$RecordUndo = $true) {
         $gp = "HKCU:\Software\Classes\$RootSub\shell\ASTR_Menu"
         if (-not (Test-Path $gp)) {
             New-Item -Path "$gp\shell" -Force | Out-Null
-            Set-ItemProperty -Path $gp -Name "MUIVerb" -Value "ASTR Araclari"
+            Set-ItemProperty -Path $gp -Name "MUIVerb" -Value (Unesc("ASTR Ara\u00e7lar\u0131"))
             Set-ItemProperty -Path $gp -Name "SubCommands" -Value ""
             Set-ItemProperty -Path $gp -Name "Icon" -Value "shell32.dll,21"
         }
@@ -1999,47 +2032,55 @@ function Sync-Presets([bool]$RecordUndo = $true) {
     }
 
     if ($ChkTakeOwn.IsChecked) {
+        $lblTake = Unesc("Sahipli\u011fi Al (Shift)")
         foreach ($sub in @("*","Directory")) {
             $base = if ($grouped) { Ensure-Group $sub } else { "HKCU:\Software\Classes\$sub\shell" }
             $t = "$base\ASTR_TakeOwn"
             New-Item -Path "$t\command" -Force | Out-Null
-            Set-ItemProperty -Path $t -Name "(default)" -Value "Take Ownership (Shift)"
+            Set-ItemProperty -Path $t -Name "(default)" -Value $lblTake
+            Set-ItemProperty -Path $t -Name "MUIVerb" -Value $lblTake
             Set-ItemProperty -Path $t -Name "Extended" -Value ""
             Set-ItemProperty -Path $t -Name "HasLUAShield" -Value ""
             Set-ItemProperty -Path "$t\command" -Name "(default)" -Value $takeCmd
         }
     }
     if ($ChkSha256.IsChecked) {
+        $lblSha = Unesc("SHA256 Do\u011frula")
         $base = if ($grouped) { Ensure-Group "*" } else { "HKCU:\Software\Classes\*\shell" }
         $t = "$base\ASTR_SHA256"
         New-Item -Path "$t\command" -Force | Out-Null
-        Set-ItemProperty -Path $t -Name "(default)" -Value "SHA256 Dogrula"
+        Set-ItemProperty -Path $t -Name "(default)" -Value $lblSha
+        Set-ItemProperty -Path $t -Name "MUIVerb" -Value $lblSha
         Set-ItemProperty -Path "$t\command" -Name "(default)" -Value $shaCmd
     }
     if ($ChkTerminal.IsChecked) {
+        $lblTerm = Unesc("Terminalde A\u00e7")
         foreach ($sub in @("Directory","Directory\Background")) {
             $base = if ($grouped) { Ensure-Group $sub } else { "HKCU:\Software\Classes\$sub\shell" }
             $t = "$base\ASTR_Terminal"
             New-Item -Path "$t\command" -Force | Out-Null
-            Set-ItemProperty -Path $t -Name "(default)" -Value "Terminalde Ac"
+            Set-ItemProperty -Path $t -Name "(default)" -Value $lblTerm
+            Set-ItemProperty -Path $t -Name "MUIVerb" -Value $lblTerm
             Set-ItemProperty -Path "$t\command" -Name "(default)" -Value $termCmd
         }
     }
     if ($ChkCopyPath.IsChecked) {
+        $lblCp = Unesc("Yolu Kopyala (T\u0131rnaks\u0131z)")
         foreach ($sub in @("*","Directory")) {
             $base = if ($grouped) { Ensure-Group $sub } else { "HKCU:\Software\Classes\$sub\shell" }
             $t = "$base\ASTR_CopyPath"
             New-Item -Path "$t\command" -Force | Out-Null
-            Set-ItemProperty -Path $t -Name "(default)" -Value "Yolu Kopyala (Tirnaksiz)"
+            Set-ItemProperty -Path $t -Name "(default)" -Value $lblCp
+            Set-ItemProperty -Path $t -Name "MUIVerb" -Value $lblCp
             Set-ItemProperty -Path "$t\command" -Name "(default)" -Value $cpCmd
         }
     }
     $script:PresetSnap = Get-PresetSnapshot
-    Write-Log "Hazir kisayollar guncellendi (Alt Menu: $grouped)." "OK"
+    Write-Log ((Unesc("Haz\u0131r k\u0131sayollar g\u00fcncellendi (Alt Men\u00fc:")) + " $grouped).") "OK"
 }
 
 function Get-CleanSendToLabel([string]$FileName) {
-    $low = $FileName.ToLower()
+    $low = $FileName.ToLowerInvariant()
     $isTR = ($script:Lang -eq "TR")
     if ($low -like "*.desklink")       { return $(if ($isTR) { Unesc("Masa\u00fcst\u00fc (K\u0131sayol Olu\u015ftur)") } else { "Desktop (Create Shortcut)" }) }
     if ($low -like "*.mapimail")       { return $(if ($isTR) { Unesc("Posta Al\u0131c\u0131s\u0131 (E-posta)") } else { "Mail Recipient" }) }
@@ -2313,6 +2354,7 @@ function Set-Language([string]$Lang) {
     $BtnOpenLoc.Content        = $L.BtnOpenLoc
     $BtnDeepSig.Content        = $L.BtnDeepSig
     $TxtInfoTitle.Text         = $L.InfoDefault
+    $TxtDetail.Text            = $L.InfoHint
     $LblWin11Title.Text        = $L.Win11Title
     $LblWin11Desc.Text         = $L.Win11Desc
     $ChkClassic.Content        = $L.ChkClassic
@@ -2416,7 +2458,7 @@ $window.Add_PreviewMouseWheel({
 })
 
 $BtnVersionNotes.Add_Click({
-    [System.Windows.MessageBox]::Show("ASTR ContextLab v3 (Ahmet Seval)`n`n- Basit Mod / Uzman Modu gecisi`n- .NET Hizli Motor + DelegateExecute/PATH/GUID + bos MSIX DLL filtresi`n- 2 Seviyeli ShellNew (ProgID dahil) & Temiz SendTo Yoneticisi`n- Her sekmeden erisilen kalici Masaustunu Yenile butonu`n- Satira cift tiklayinca Aninda Detay & Aksiyon penceresi`n- Tek Tik Hizli Temizlik & Tam Kapsamli Atomik Geri Alma (Undo)`n- Kisayollar: Ctrl+F (Ara), F5 (Yenile), Esc (Temizle)", "ASTR ContextLab v3", "OK", "Information") | Out-Null
+    [System.Windows.MessageBox]::Show("ASTR ContextLab v3.3 (Ahmet Seval)`n`n- Basit Mod / Uzman Modu gecisi`n- .NET Hizli Motor + DelegateExecute/PATH/GUID + bos MSIX DLL filtresi`n- 2 Seviyeli ShellNew (ProgID dahil) & Temiz SendTo Yoneticisi`n- Her sekmeden erisilen kalici Masaustunu Yenile butonu`n- Satira cift tiklayinca Aninda Detay & Aksiyon penceresi`n- Tek Tik Hizli Temizlik & Tam Kapsamli Atomik Geri Alma (Undo)`n- Kisayollar: Ctrl+F (Ara), F5 (Yenile), Esc (Temizle)", "ASTR ContextLab v3.3", "OK", "Information") | Out-Null
 })
 
 $BtnBusyCancel.Add_Click({ $script:CancelScan = $true })
@@ -2579,7 +2621,7 @@ $CmCopyCls.Add_Click({
 Set-Trace "[7/9] Olaylar (Events) ve Preset durumlari yukleniyor..."
 # Presets Baslangic Durumu
 $ChkClassic.IsChecked   = Test-Path $script:ClassicKey
-$ChkGroupMenu.IsChecked = Test-Path "HKCU:\Software\Classes\*\shell\ASTR_Menu"
+$ChkGroupMenu.IsChecked = (Test-Path "HKCU:\Software\Classes\*\shell\ASTR_Menu") -or (Test-Path "HKCU:\Software\Classes\Directory\shell\ASTR_Menu")
 $ChkTakeOwn.IsChecked   = (Test-Path "HKCU:\Software\Classes\*\shell\ASTR_TakeOwn") -or (Test-Path "HKCU:\Software\Classes\*\shell\ASTR_Menu\shell\ASTR_TakeOwn")
 $ChkSha256.IsChecked    = (Test-Path "HKCU:\Software\Classes\*\shell\ASTR_SHA256")  -or (Test-Path "HKCU:\Software\Classes\*\shell\ASTR_Menu\shell\ASTR_SHA256")
 $ChkTerminal.IsChecked  = (Test-Path "HKCU:\Software\Classes\Directory\shell\ASTR_Terminal") -or (Test-Path "HKCU:\Software\Classes\Directory\shell\ASTR_Menu\shell\ASTR_Terminal")
@@ -2609,7 +2651,14 @@ $CmbCustCtx.Add_SelectionChanged({
 })
 
 $BtnTplNotepad.Add_Click({ $TxtCustName.Text = $(if($script:Lang -eq "TR"){Unesc("Not Defteri ile A\u00e7")}else{"Open with Notepad"}); $CmbCustCtx.SelectedIndex = 0; $TxtCustCmd.Text = "$env:SystemRoot\notepad.exe"; $TxtCustArgs.Text = '"%1"'; Update-CustomPreview })
-$BtnTplVsCode.Add_Click({  $TxtCustName.Text = $(if($script:Lang -eq "TR"){Unesc("VS Code ile A\u00e7")}else{"Open with VS Code"});     $CmbCustCtx.SelectedIndex = 2; $TxtCustCmd.Text = "$env:LOCALAPPDATA\Programs\Microsoft VS Code\Code.exe"; $TxtCustArgs.Text = '"%V"'; Update-CustomPreview })
+$BtnTplVsCode.Add_Click({
+    $TxtCustName.Text = $(if($script:Lang -eq "TR"){Unesc("VS Code ile A\u00e7")}else{"Open with VS Code"})
+    $CmbCustCtx.SelectedIndex = 2
+    $vsc = @("$env:LOCALAPPDATA\Programs\Microsoft VS Code\Code.exe", "$env:ProgramFiles\Microsoft VS Code\Code.exe") | Where-Object { Test-Path $_ } | Select-Object -First 1
+    $TxtCustCmd.Text = if ($vsc) { $vsc } else { "$env:LOCALAPPDATA\Programs\Microsoft VS Code\Code.exe" }
+    $TxtCustArgs.Text = '"%V"'
+    Update-CustomPreview
+})
 $BtnTplPsAdmin.Add_Click({ $TxtCustName.Text = $(if($script:Lang -eq "TR"){Unesc("PowerShell A\u00e7")}else{"Open PowerShell"});      $CmbCustCtx.SelectedIndex = 2; $TxtCustCmd.Text = "$env:SystemRoot\System32\WindowsPowerShell\v1.0\powershell.exe"; $TxtCustArgs.Text = '-NoExit -Command "Set-Location -LiteralPath ''%V''"'; Update-CustomPreview })
 $BtnTplCalc.Add_Click({    $TxtCustName.Text = $(if($script:Lang -eq "TR"){"Hesap Makinesi"}else{"Calculator"});                      $CmbCustCtx.SelectedIndex = 3; $TxtCustCmd.Text = "$env:SystemRoot\System32\calc.exe"; $TxtCustArgs.Text = ""; Update-CustomPreview })
 
@@ -2625,7 +2674,7 @@ $BtnAddCustom.Add_Click({
     if (-not $name -or -not $cmd) { Write-Log "Lutfen menu adini ve programi secin." "WARN"; return }
     $subList = @("*","Directory","Directory\Background","DesktopBackground")
     $sub = $subList[[Math]::Max(0, $CmbCustCtx.SelectedIndex)]
-    $safeKey = "ASTR_Custom_" + ($name -replace '[^A-Za-z0-9_]','_')
+    $safeKey = "ASTR_Custom_" + ($name -replace '[^A-Za-z0-9_]','_') + "_" + ([guid]::NewGuid().ToString().Substring(0,4))
     $regPath = "HKCU:\Software\Classes\$sub\shell\$safeKey"
     try {
         New-Item -Path "$regPath\command" -Force | Out-Null
@@ -2635,7 +2684,7 @@ $BtnAddCustom.Add_Click({
         $fullCmd = if ($args) { "`"$cmd`" $args" } else { "`"$cmd`"" }
         Set-ItemProperty -Path "$regPath\command" -Name "(default)" -Value $fullCmd
         Add-UndoEntry "AddCustomKey" $name $regPath "(key)" $false $null
-        Write-Log "Ozel kisayol eklendi: $name" "OK"
+        Write-Log ((Unesc("\u00d6zel k\u0131sayol eklendi:")) + " $name") "OK"
         $TxtCustName.Text = ""; $TxtCustCmd.Text = ""; Update-CustomPreview
         Invoke-AsyncRegistryScan $TxtExt.Text
     } catch { Write-Log "Ozel kisayol hatasi: $($_.Exception.Message)" "ERR" }
@@ -2657,7 +2706,7 @@ $BtnExportProf.Add_Click({
         }
     }
     $prof = @{
-        Tool        = "ASTR ContextLab v3.2"
+        Tool        = "ASTR ContextLab v3.3"
         ClassicMenu = [bool]$ChkClassic.IsChecked
         GroupMenu   = [bool]$ChkGroupMenu.IsChecked
         Presets     = @{ TakeOwn = [bool]$ChkTakeOwn.IsChecked; Sha256 = [bool]$ChkSha256.IsChecked; Terminal = [bool]$ChkTerminal.IsChecked; CopyPath = [bool]$ChkCopyPath.IsChecked }
@@ -2707,7 +2756,7 @@ $BtnUndoAll.Add_Click({
     foreach ($it in @($script:UndoItems)) { Invoke-UndoEntry $it | Out-Null }
     Invoke-AsyncRegistryScan $TxtExt.Text
     if ($script:PendingRestart) {
-        if ([System.Windows.MessageBox]::Show("Degisikliklerin hemen gorunmesi icin masaustu yenilensin mi?", "ASTR ContextLab v3", "YesNo", "Question") -eq "Yes") {
+        if ([System.Windows.MessageBox]::Show("Degisikliklerin hemen gorunmesi icin masaustu yenilensin mi?", "ASTR ContextLab v3.3", "YesNo", "Question") -eq "Yes") {
             Restart-ExplorerSafe
         }
     }
@@ -2744,7 +2793,7 @@ function Check-GitHubUpdate {
                 $req = [System.Net.HttpWebRequest]::Create("https://raw.githubusercontent.com/creapony/astr-contextlab/main/contextlab.ps1")
                 $req.Timeout = 4000
                 $req.ReadWriteTimeout = 4000
-                $req.UserAgent = "ASTR-ContextLab/3.2"
+                $req.UserAgent = "ASTR-ContextLab/3.3"
                 $resp = $req.GetResponse()
                 $sr = New-Object System.IO.StreamReader($resp.GetResponseStream(), [System.Text.Encoding]::UTF8)
                 $buf = New-Object char[] 512
@@ -2763,8 +2812,8 @@ function Check-GitHubUpdate {
                 $timer.Stop()
                 try {
                     $remoteVer = [string]($psUpd.EndInvoke($arUpd)[0])
-                    if ($remoteVer -and ([version]$remoteVer -gt [version]"3.2")) {
-                        $BtnVersionNotes.Content = "v3.2 -> v$remoteVer!"
+                    if ($remoteVer -and ([version]$remoteVer -gt [version]"3.3")) {
+                        $BtnVersionNotes.Content = "v3.3 -> v$remoteVer!"
                         $BtnVersionNotes.Background = New-Brush "#166534"
                         Write-Log "Yeni surum mevcut: v$remoteVer (GitHub)!" "OK"
                     }
@@ -2786,7 +2835,7 @@ Set-Language "TR"
 Apply-AppTheme "Turkey"
 Set-Trace "[8/9] Dil ve tema tamamlandi."
 $window.Add_ContentRendered({ Check-GitHubUpdate; Invoke-AsyncRegistryScan })
-Write-Log "ASTR ContextLab v3.2 (by Ahmet Seval) hazir." "OK"
+Write-Log (Unesc("ASTR ContextLab v3.3 (by Ahmet Seval) haz\u0131r.")) "OK"
 [System.Windows.Threading.Dispatcher]::CurrentDispatcher.add_UnhandledException({
     param($sender, $e)
     Write-CrashReport $e.Exception "WPF_DispatcherUnhandledException"
