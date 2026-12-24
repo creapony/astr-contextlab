@@ -1,7 +1,7 @@
-# VERSION: 3.1
+# VERSION: 3.2
 <#
 .SYNOPSIS
-    ASTR ContextLab v3.1 - Ahmet Seval imzali Windows 10/11 Sag Tik & Shell Yoneticisi.
+    ASTR ContextLab v3.2 - Ahmet Seval imzali Windows 10/11 Sag Tik & Shell Yoneticisi.
 .DESCRIPTION
     Tek dosya, sifir dis bagimlilik, %100 Ucretsiz, TR/EN, Windows PowerShell 5.1+ & 7 uyumlu WPF arayuzu.
     - .NET Registry Hizli Motor (<1 sn), DelegateExecute/SettingsURI/PATH/GUID cozumleyici, bos MSIX DLL filtresi
@@ -10,7 +10,7 @@
     - 2 seviyeli ShellNew (ProgID dahil) & temiz SendTo yoneticisi, "ASTR Araclari" basamakli alt menu
     - Tum sekmelerden erisilen kalici "Masaustunu Yenile" butonu & tam kapsamli Atomik JSON Undo Stack
 .NOTES
-    Author : Ahmet Seval (ASTR ContextLab v3.1)
+    Author : Ahmet Seval (ASTR ContextLab v3.2)
     Repo   : https://github.com/creapony/astr-contextlab
     Format : Saf 7-bit ASCII / UTF-8 (BOM'suz) & irm | iex (Tek Komut) Uyumlu
 #>
@@ -26,7 +26,7 @@ $script:CurrentStage   = "[0/9] Baslatiliyor"
 $script:DiagUtf8NoBom  = New-Object System.Text.UTF8Encoding($false)
 
 if (-not (Test-Path $script:DiagDataDir)) { New-Item -Path $script:DiagDataDir -ItemType Directory -Force | Out-Null }
-[System.IO.File]::WriteAllText($script:TraceLogFile, "=== ASTR ContextLab v3.1 Startup Trace ($(Get-Date -Format 'yyyy-MM-dd HH:mm:ss')) ===`r`nPS: $($PSVersionTable.PSVersion) | OS: $([Environment]::OSVersion.VersionString) | STA: $([System.Threading.Thread]::CurrentThread.GetApartmentState()) | Path: $PSCommandPath`r`n", $script:DiagUtf8NoBom)
+[System.IO.File]::WriteAllText($script:TraceLogFile, "=== ASTR ContextLab v3.2 Startup Trace ($(Get-Date -Format 'yyyy-MM-dd HH:mm:ss')) ===`r`nPS: $($PSVersionTable.PSVersion) | OS: $([Environment]::OSVersion.VersionString) | STA: $([System.Threading.Thread]::CurrentThread.GetApartmentState()) | Path: $PSCommandPath`r`n", $script:DiagUtf8NoBom)
 
 function Set-Trace([string]$Msg) {
     $script:CurrentStage = $Msg
@@ -37,7 +37,7 @@ function Set-Trace([string]$Msg) {
 function Write-CrashReport($ErrObj, [string]$Stage) {
     $sb = New-Object System.Text.StringBuilder
     [void]$sb.AppendLine("============================================================")
-    [void]$sb.AppendLine("ASTR ContextLab v3.1 CRASH REPORT")
+    [void]$sb.AppendLine("ASTR ContextLab v3.2 CRASH REPORT")
     [void]$sb.AppendLine("Zaman      : $(Get-Date -Format 'yyyy-MM-dd HH:mm:ss')")
     [void]$sb.AppendLine("Asama      : $Stage")
     [void]$sb.AppendLine("PowerShell : $($PSVersionTable.PSVersion) ($($PSVersionTable.PSEdition))")
@@ -82,7 +82,7 @@ function Write-CrashReport($ErrObj, [string]$Stage) {
 
     try {
         Add-Type -AssemblyName System.Windows.Forms -ErrorAction SilentlyContinue
-        $shortMsg = "ASTR ContextLab v3.1 acilirken hata olustu!`n`nAsama: $Stage`n`nDetayli rapor Masaustune kaydedildi:`n$script:DeskCrashFile`n`nIlk Hata: $(if($ErrObj -is [System.Management.Automation.ErrorRecord]){$ErrObj.Exception.Message}else{$ErrObj})"
+        $shortMsg = "ASTR ContextLab v3.2 acilirken hata olustu!`n`nAsama: $Stage`n`nDetayli rapor Masaustune kaydedildi:`n$script:DeskCrashFile`n`nIlk Hata: $(if($ErrObj -is [System.Management.Automation.ErrorRecord]){$ErrObj.Exception.Message}else{$ErrObj})"
         [System.Windows.Forms.MessageBox]::Show($shortMsg, "ASTR ContextLab - Crash Teshis", "OK", "Error") | Out-Null
     } catch {}
 }
@@ -170,7 +170,7 @@ function Unesc([string]$s) { [System.Text.RegularExpressions.Regex]::Unescape($s
 Set-Trace "[4/9] Dil sozlugu (TR/EN) hazirlaniyor..."
 $script:Dict = @{
     TR = @{
-        WinTitle       = Unesc("ASTR ContextLab v3.1 - Sa\u011f T\u0131k & Men\u00fc Y\u00f6neticisi - Ahmet Seval")
+        WinTitle       = Unesc("ASTR ContextLab v3.2 - Sa\u011f T\u0131k & Men\u00fc Y\u00f6neticisi - Ahmet Seval")
         Subtitle       = Unesc("Sa\u011f T\u0131k Men\u00fcs\u00fcn\u00fc H\u0131zland\u0131r, Sadele\u015ftir ve \u00d6zelle\u015ftir")
         Free           = Unesc("100% \u00dccretsiz")
         AdminOn        = Unesc("Y\u00f6netici: A\u00c7IK")
@@ -287,7 +287,7 @@ $script:Dict = @{
         CritConfirm    = Unesc("UYARI: `"{0}`" temel bir Windows sistem \u00f6\u011fesidir.`nKapat\u0131rsan\u0131z baz\u0131 sa\u011f t\u0131k i\u015flevleri \u00e7al\u0131\u015fmayabilir (istedi\u011finiz zaman Geri Al ile a\u00e7abilirsiniz).`n`nYine de kapatmak istiyor musunuz?")
     }
     EN = @{
-        WinTitle       = "ASTR ContextLab v3.1 - Right-Click & Shell Manager - Ahmet Seval"
+        WinTitle       = "ASTR ContextLab v3.2 - Right-Click & Shell Manager - Ahmet Seval"
         Subtitle       = "Speed Up, Declutter & Customize Your Right-Click Menu"
         Free           = "100% Free"
         AdminOn        = "Admin: ON"
@@ -411,7 +411,7 @@ $script:Dict = @{
 [xml]$xaml = @"
 <Window xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
         xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
-        Title="ASTR ContextLab v3.1"
+        Title="ASTR ContextLab v3.2"
         Height="860" Width="1280" MinHeight="700" MinWidth="1040"
         WindowStartupLocation="CenterScreen"
         Background="#111318" FontFamily="Segoe UI" Foreground="#F8FAFC">
@@ -562,7 +562,7 @@ $script:Dict = @{
                                 <TextBlock Text="S" FontSize="24" FontWeight="ExtraBold" Foreground="#FFFFFF"/>
                                 <TextBlock Text="TR" FontSize="15" FontWeight="Bold" Foreground="#F1F5F9" VerticalAlignment="Bottom" Margin="2,0,0,3"/>
                             </StackPanel>
-                            <TextBlock Text="ContextLab v3.1 | Ahmet Seval" FontSize="9.5" Foreground="#94A3B8" Margin="0,-3,0,0"/>
+                            <TextBlock Text="ContextLab v3.2 | Ahmet Seval" FontSize="9.5" Foreground="#94A3B8" Margin="0,-3,0,0"/>
                         </StackPanel>
                     </StackPanel>
                     <TextBlock Name="TxtAppSubtitle" Text="Sag Tik Yoneticisi" FontSize="10.2" Foreground="#94A3B8" TextWrapping="Wrap"/>
@@ -570,7 +570,7 @@ $script:Dict = @{
                         <Border Background="#0C4A6E" BorderBrush="#38BDF8" BorderThickness="1" CornerRadius="10" Padding="8,2">
                             <TextBlock Name="FreeBadgeText" Text="100% Ucretsiz" FontSize="10" FontWeight="SemiBold" Foreground="#BAE6FD"/>
                         </Border>
-                        <Button Name="BtnVersionNotes" Content="v3.1" Style="{StaticResource WinBtn}" Padding="7,1" FontSize="10" Margin="6,0,0,0"/>
+                        <Button Name="BtnVersionNotes" Content="v3.2" Style="{StaticResource WinBtn}" Padding="7,1" FontSize="10" Margin="6,0,0,0"/>
                     </StackPanel>
                 </StackPanel>
 
@@ -1011,7 +1011,7 @@ $script:Dict = @{
         <Grid Name="BusyOverlay" Visibility="Collapsed" Background="#B8080A0F" Panel.ZIndex="999" Grid.ColumnSpan="2">
             <Border Background="#121620" BorderBrush="#C8102E" BorderThickness="1.5" CornerRadius="12" Padding="24,18" Width="450" VerticalAlignment="Center" HorizontalAlignment="Center">
                 <StackPanel>
-                    <TextBlock Name="TxtBusyTitle" Text="ASTR ContextLab v3.1" FontSize="15" FontWeight="Bold" Foreground="#FFFFFF" Margin="0,0,0,4"/>
+                    <TextBlock Name="TxtBusyTitle" Text="ASTR ContextLab v3.2" FontSize="15" FontWeight="Bold" Foreground="#FFFFFF" Margin="0,0,0,4"/>
                     <TextBlock Name="TxtBusyDetail" Text="..." FontSize="11.5" Foreground="#94A3B8" TextWrapping="Wrap" Margin="0,0,0,12"/>
                     <ProgressBar Height="10" IsIndeterminate="True" Background="#222733" Foreground="#C8102E" BorderThickness="0"/>
                     <Button Name="BtnBusyCancel" Content="Iptal Et" Style="{StaticResource DangerBtn}" HorizontalAlignment="Right" Margin="0,12,0,0" Padding="12,4"/>
@@ -1137,8 +1137,11 @@ function Load-UndoLog {
         try {
             $raw = [System.IO.File]::ReadAllText($script:UndoFile, $script:Utf8NoBom)
             if (-not [string]::IsNullOrWhiteSpace($raw)) {
-                foreach ($it in @($raw | ConvertFrom-Json)) {
-                    $it | Add-Member -NotePropertyName "FriendlyAction" -NotePropertyValue (Get-FriendlyActionName $it.Action) -Force
+                $parsed = $raw | ConvertFrom-Json
+                $list = if ($parsed -is [System.Array]) { $parsed } elseif ($null -ne $parsed) { @($parsed) } else { @() }
+                foreach ($it in $list) {
+                    if ($null -eq $it -or -not ($it -is [PSCustomObject]) -or -not $it.PSObject.Properties["Action"]) { continue }
+                    Add-Member -InputObject $it -NotePropertyName "FriendlyAction" -NotePropertyValue (Get-FriendlyActionName ([string]$it.Action)) -Force
                     $script:UndoItems.Add($it)
                 }
             }
@@ -2355,7 +2358,7 @@ function Set-Language([string]$Lang) {
     $BtnClearLog.Content       = $L.BtnClearLog
     $BtnBusyCancel.Content     = $L.BtnCancel
     $BtnThemeCycle.Content     = Get-ThemeLabel
-    foreach ($u in $script:UndoItems) { $u.FriendlyAction = Get-FriendlyActionName $u.Action }
+    foreach ($u in $script:UndoItems) { if ($u -and $u.PSObject.Properties["Action"]) { Add-Member -InputObject $u -NotePropertyName "FriendlyAction" -NotePropertyValue (Get-FriendlyActionName ([string]$u.Action)) -Force } }
     $GridUndo.Items.Refresh()
     Populate-ContextCombos
     Update-CustomPreview
@@ -2654,7 +2657,7 @@ $BtnExportProf.Add_Click({
         }
     }
     $prof = @{
-        Tool        = "ASTR ContextLab v3.1"
+        Tool        = "ASTR ContextLab v3.2"
         ClassicMenu = [bool]$ChkClassic.IsChecked
         GroupMenu   = [bool]$ChkGroupMenu.IsChecked
         Presets     = @{ TakeOwn = [bool]$ChkTakeOwn.IsChecked; Sha256 = [bool]$ChkSha256.IsChecked; Terminal = [bool]$ChkTerminal.IsChecked; CopyPath = [bool]$ChkCopyPath.IsChecked }
@@ -2681,8 +2684,9 @@ $BtnImportProf.Add_Click({
         }
         if ($prof.BlockedCom) {
             if (-not (Test-Path $script:BlockedKey)) { New-Item -Path $script:BlockedKey -Force | Out-Null }
-            foreach ($b in @($prof.BlockedCom)) {
-                Set-ItemProperty -Path $script:BlockedKey -Name $b.Clsid -Value $b.Name -Force
+            $bList = if ($prof.BlockedCom -is [System.Array]) { $prof.BlockedCom } else { @($prof.BlockedCom) }
+            foreach ($b in $bList) {
+                if ($b -and $b.Clsid) { Set-ItemProperty -Path $script:BlockedKey -Name $b.Clsid -Value $b.Name -Force }
             }
             Set-ExplorerPending $true
         }
@@ -2740,7 +2744,7 @@ function Check-GitHubUpdate {
                 $req = [System.Net.HttpWebRequest]::Create("https://raw.githubusercontent.com/creapony/astr-contextlab/main/contextlab.ps1")
                 $req.Timeout = 4000
                 $req.ReadWriteTimeout = 4000
-                $req.UserAgent = "ASTR-ContextLab/3.1"
+                $req.UserAgent = "ASTR-ContextLab/3.2"
                 $resp = $req.GetResponse()
                 $sr = New-Object System.IO.StreamReader($resp.GetResponseStream(), [System.Text.Encoding]::UTF8)
                 $buf = New-Object char[] 512
@@ -2759,8 +2763,8 @@ function Check-GitHubUpdate {
                 $timer.Stop()
                 try {
                     $remoteVer = [string]($psUpd.EndInvoke($arUpd)[0])
-                    if ($remoteVer -and ([version]$remoteVer -gt [version]"3.1")) {
-                        $BtnVersionNotes.Content = "v3.1 -> v$remoteVer!"
+                    if ($remoteVer -and ([version]$remoteVer -gt [version]"3.2")) {
+                        $BtnVersionNotes.Content = "v3.2 -> v$remoteVer!"
                         $BtnVersionNotes.Background = New-Brush "#166534"
                         Write-Log "Yeni surum mevcut: v$remoteVer (GitHub)!" "OK"
                     }
@@ -2782,7 +2786,7 @@ Set-Language "TR"
 Apply-AppTheme "Turkey"
 Set-Trace "[8/9] Dil ve tema tamamlandi."
 $window.Add_ContentRendered({ Check-GitHubUpdate; Invoke-AsyncRegistryScan })
-Write-Log "ASTR ContextLab v3.1 (by Ahmet Seval) hazir." "OK"
+Write-Log "ASTR ContextLab v3.2 (by Ahmet Seval) hazir." "OK"
 [System.Windows.Threading.Dispatcher]::CurrentDispatcher.add_UnhandledException({
     param($sender, $e)
     Write-CrashReport $e.Exception "WPF_DispatcherUnhandledException"
