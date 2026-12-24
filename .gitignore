@@ -1,0 +1,18 @@
+# Local logs & crash dumps
+*.log
+ASTR_ContextLab_CRASH.log
+
+# User backups & profiles
+*.json
+!package.json
+
+# Temporary & OS files
+Thumbs.db
+Desktop.ini
+.DS_Store
+*.tmp
+*.bak
+
+# Diagnostic or draft scripts
+*-Diag.ps1
+*-test.ps1
